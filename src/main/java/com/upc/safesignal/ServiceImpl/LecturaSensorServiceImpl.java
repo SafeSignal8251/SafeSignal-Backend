@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 @Slf4j
@@ -28,6 +29,9 @@ public class LecturaSensorServiceImpl implements LecturaSensorService {
 
     @Autowired
     private AlertaService alertaService;
+
+    @Autowired
+    private DetectorAnomalias detector;
 
     @Autowired
     private ModelMapper modelMapper;
@@ -50,6 +54,21 @@ public class LecturaSensorServiceImpl implements LecturaSensorService {
             throw new RuntimeException("El valor de la lectura es obligatorio");
         }
 
+        // IA propia: si el cliente no indica la anomalía, la decide el modelo estadístico con el historial del dispositivo
+        DetectorAnomalias.Resultado deteccion = null;
+        if (lecturaDTO.getAnomalia() == null) {
+            String tipo = lecturaDTO.getTipo_lectura();
+            List<Double> historial = lecturaRepository.findByDispositivo(dispositivo).stream()
+                    .filter(l -> l.getValor() != null && tipo != null && tipo.equalsIgnoreCase(l.getTipo_lectura()))
+                    .sorted(Comparator.comparing(LecturaSensor::getFecha_hora, Comparator.nullsFirst(Comparator.naturalOrder())).reversed())
+                    .limit(30)
+                    .map(LecturaSensor::getValor)
+                    .toList();
+            deteccion = detector.evaluar(tipo, lecturaDTO.getValor(), historial);
+            lecturaDTO.setAnomalia(deteccion.anomalia());
+            log.info("Detección automática ({}): anomalía={} z={}", deteccion.metodo(), deteccion.anomalia(), deteccion.puntaje());
+        }
+
         LecturaSensor lectura = modelMapper.map(lecturaDTO, LecturaSensor.class);
         lectura.setId_lectura(null);
         lectura.setDispositivo(dispositivo);
@@ -69,7 +88,10 @@ public class LecturaSensorServiceImpl implements LecturaSensorService {
             alertaService.registrarConDispositivo(
                     dispositivo.getUsuario().getId_usuario(), dispositivo.getId_dispositivo(), alerta);
         }
-        return aDTO(guardada);
+        LecturaSensorDTO respuesta = aDTO(guardada);
+        respuesta.setMetodo_deteccion(deteccion != null ? deteccion.metodo() : "MANUAL");
+        respuesta.setPuntaje_anomalia(deteccion != null ? deteccion.puntaje() : null);
+        return respuesta;
     }
 
     @Override
