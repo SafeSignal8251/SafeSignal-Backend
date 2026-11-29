@@ -31,7 +31,7 @@ public class LecturaSensorController {
     }
 
     // HU-15: si la lectura trae anomalia = true se genera una alerta automática
-    @Operation(summary = "Registrar una lectura de sensor", description = "Guarda la lectura. Si anomalia es true, se genera automáticamente una alerta de tipo ANOMALIA y se notifica a los contactos del dueño del dispositivo.")
+    @Operation(summary = "Registrar una lectura de sensor", description = "Guarda la lectura. Si no se envía anomalia, la decide un modelo de IA propio: puntaje z con las últimas 30 lecturas del dispositivo y la misma magnitud (anómala si |z| >= 3), o umbrales por tipo mientras hay menos de 10 lecturas. Si la lectura es anómala, se genera automáticamente una alerta de tipo ANOMALIA y se notifica a los contactos del dueño del dispositivo. La respuesta indica metodo_deteccion (Z_SCORE, UMBRAL o MANUAL) y puntaje_anomalia. Enviar anomalia true o false fuerza el resultado.")
     @PostMapping
     public ResponseEntity<LecturaSensorDTO> registrar(
             @RequestParam Long id_dispositivo,

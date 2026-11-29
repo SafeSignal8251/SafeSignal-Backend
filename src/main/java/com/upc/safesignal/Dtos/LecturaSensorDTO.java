@@ -20,8 +20,12 @@ public class LecturaSensorDTO {
     private String unidad;
     @Schema(description = "Fecha y hora del registro. La asigna el servidor.", example = "2026-11-27T22:15:00")
     private LocalDateTime fecha_hora;
-    @Schema(description = "true si la lectura es anómala: genera una alerta automática", example = "true")
+    @Schema(description = "Opcional. Si se omite, el modelo de IA decide si la lectura es anómala; true o false fuerzan el resultado. Una lectura anómala genera una alerta automática", example = "true")
     private Boolean anomalia;
     @Schema(description = "Identificador de el dispositivo IoT", example = "1")
     private Long id_dispositivo;
+    @Schema(description = "Solo en la respuesta: puntaje z de la lectura cuando la detección la hizo el modelo (|z| >= 3 es anómala)", example = "4.2")
+    private Double puntaje_anomalia;
+    @Schema(description = "Solo en la respuesta: cómo se decidió la anomalía: Z_SCORE, UMBRAL o MANUAL (la envió el cliente)", example = "Z_SCORE")
+    private String metodo_deteccion;
 }
