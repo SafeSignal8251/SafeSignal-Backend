@@ -22,7 +22,7 @@ public class EstadisticaPublicadaController {
 
     // HU-24: publicar estadística (body: titulo, descripcion, categoria, parametros)
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Publicar una estadística (administrador)", description = "Publica la estadística y genera su código con el formato REP-año-n. Solo un usuario con rol ADMIN puede hacerlo.")
+    @Operation(description = "Publica la estadística y genera su código con el formato REP-año-n. Solo un usuario con rol ADMIN puede hacerlo.")
     @PostMapping
     public ResponseEntity<EstadisticaPublicadaDTO> publicar(
             @RequestParam Long id_usuario,
@@ -31,7 +31,7 @@ public class EstadisticaPublicadaController {
     }
 
     // estadísticas publicadas, las más recientes primero
-    @Operation(summary = "Listar estadísticas publicadas", description = "Devuelve todos los registros de estadísticas publicadas.")
+    @Operation(description = "Devuelve todos los registros de estadísticas publicadas.")
     @GetMapping
     public ResponseEntity<List<EstadisticaPublicadaDTO>> listar() {
         return ResponseEntity.ok(estadisticaService.listar());
@@ -39,7 +39,7 @@ public class EstadisticaPublicadaController {
 
     // HU-14: dashboard del administrador (el distrito es opcional)
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Contadores del panel del administrador", description = "Devuelve el total de usuarios, incidentes (total, pendientes y verificados), alertas activas y zonas de riesgo alto. El distrito es opcional.")
+    @Operation(description = "Devuelve el total de usuarios, incidentes (total, pendientes y verificados), alertas activas y zonas de riesgo alto. El distrito es opcional.")
     @GetMapping("/dashboard")
     public ResponseEntity<Map<String, Object>> dashboard(
             @RequestParam Long id_usuario,
@@ -47,7 +47,7 @@ public class EstadisticaPublicadaController {
         return ResponseEntity.ok(estadisticaService.dashboard(id_usuario, distrito));
     }
 
-    @Operation(summary = "Obtener estadística publicada por id", description = "Devuelve el registro de estadística publicada con el id indicado; responde con error si no existe.")
+    @Operation(description = "Devuelve el registro de estadística publicada con el id indicado; responde con error si no existe.")
     @GetMapping("/{id}")
     public ResponseEntity<EstadisticaPublicadaDTO> obtener(@PathVariable Long id) {
         return ResponseEntity.ok(estadisticaService.obtenerPorId(id));
@@ -55,14 +55,14 @@ public class EstadisticaPublicadaController {
 
     // HU-41: exportar reporte de estadísticas (CSV)
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Exportar una estadística en CSV (administrador)", description = "Devuelve en formato CSV el total de incidentes por distrito y tipo, sin contar los ELIMINADOS.")
+    @Operation(description = "Devuelve en formato CSV el total de incidentes por distrito y tipo, sin contar los ELIMINADOS.")
     @GetMapping(value = "/{id}/exportar", produces = "text/csv")
     public String exportar(@PathVariable Long id) {
         return estadisticaService.exportarCsv(id);
     }
 
     @PreAuthorize("hasRole('ADMIN')")
-    @Operation(summary = "Eliminar estadística publicada", description = "Elimina el registro de estadística publicada con el id indicado.")
+    @Operation(description = "Elimina el registro de estadística publicada con el id indicado.")
     @DeleteMapping("/{id}")
     public void eliminar(@PathVariable Long id) {
         estadisticaService.eliminar(id);
