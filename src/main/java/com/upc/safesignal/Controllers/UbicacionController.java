@@ -18,20 +18,20 @@ public class UbicacionController {
     @Autowired
     private UbicacionService ubicacionService;
 
-    @Operation(summary = "Listar ubicaciones", description = "Devuelve todos los registros de ubicaciones.")
+    @Operation(description = "Devuelve todos los registros de ubicaciones.")
     @GetMapping
     public ResponseEntity<List<UbicacionDTO>> listar() {
         return ResponseEntity.ok(ubicacionService.listar());
     }
 
-    @Operation(summary = "Obtener ubicación por id", description = "Devuelve el registro de ubicación con el id indicado; responde con error si no existe.")
+    @Operation(description = "Devuelve el registro de ubicación con el id indicado; responde con error si no existe.")
     @GetMapping("/{id}")
     public ResponseEntity<UbicacionDTO> obtener(@PathVariable Long id) {
         return ResponseEntity.ok(ubicacionService.obtenerPorId(id));
     }
 
     // HU-10: registrar un punto de la ubicación en tiempo real
-    @Operation(summary = "Registrar un punto de ubicación", description = "Guarda un punto (latitud, longitud y precisión) mientras el seguimiento está ACTIVO.")
+    @Operation(description = "Guarda un punto (latitud, longitud y precisión) mientras el seguimiento está ACTIVO.")
     @PostMapping
     public ResponseEntity<UbicacionDTO> registrar(
             @RequestParam Long id_seguimiento,
@@ -39,20 +39,20 @@ public class UbicacionController {
         return ResponseEntity.ok(ubicacionService.registrar(id_seguimiento, ubicacionDTO));
     }
 
-    @Operation(summary = "Eliminar ubicación", description = "Elimina el registro de ubicación con el id indicado.")
+    @Operation(description = "Elimina el registro de ubicación con el id indicado.")
     @DeleteMapping("/{id}")
     public void eliminar(@PathVariable Long id) {
         ubicacionService.eliminar(id);
     }
 
-    @Operation(summary = "Listar los puntos de un seguimiento", description = "Devuelve los puntos registrados, para dibujar el recorrido en el mapa.")
+    @Operation(description = "Devuelve los puntos registrados, para dibujar el recorrido en el mapa.")
     @GetMapping("/seguimiento/{id_seguimiento}")
     public ResponseEntity<List<UbicacionDTO>> listarPorSeguimiento(@PathVariable Long id_seguimiento) {
         return ResponseEntity.ok(ubicacionService.listarPorSeguimiento(id_seguimiento));
     }
 
     // HU-10: última ubicación compartida (la consulta el contacto de confianza)
-    @Operation(summary = "Última ubicación de un seguimiento", description = "Devuelve el punto más reciente del seguimiento.")
+    @Operation(description = "Devuelve el punto más reciente del seguimiento.")
     @GetMapping("/seguimiento/{id_seguimiento}/ultima")
     public ResponseEntity<UbicacionDTO> ultima(@PathVariable Long id_seguimiento) {
         return ResponseEntity.ok(ubicacionService.ultima(id_seguimiento));

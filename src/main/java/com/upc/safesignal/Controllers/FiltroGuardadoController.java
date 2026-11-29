@@ -22,7 +22,7 @@ public class FiltroGuardadoController {
 
     // HU-42 / HU-44: guardar filtro (body: nombre, distrito, tipologia y rango_dias)
     @PreAuthorize("hasRole('ADMIN') or @seguridad.esUsuario(#id_usuario)")
-    @Operation(summary = "Guardar un filtro de estadísticas", description = "Guarda la combinación de distrito, tipología y rango de días. No permite repetir el nombre para el mismo usuario.")
+    @Operation(description = "Guarda la combinación de distrito, tipología y rango de días. No permite repetir el nombre para el mismo usuario.")
     @PostMapping
     public ResponseEntity<FiltroGuardadoDTO> registrar(
             @RequestParam Long id_usuario,
@@ -30,21 +30,21 @@ public class FiltroGuardadoController {
         return ResponseEntity.ok(filtroService.registrar(id_usuario, filtroDTO));
     }
 
-    @Operation(summary = "Obtener filtro guardado por id", description = "Devuelve el registro de filtro guardado con el id indicado; responde con error si no existe.")
+    @Operation(description = "Devuelve el registro de filtro guardado con el id indicado; responde con error si no existe.")
     @GetMapping("/{id}")
     public ResponseEntity<FiltroGuardadoDTO> obtener(@PathVariable Long id) {
         return ResponseEntity.ok(filtroService.obtenerPorId(id));
     }
 
     @PreAuthorize("hasRole('ADMIN') or @seguridad.esUsuario(#id_usuario)")
-    @Operation(summary = "Listar filtros guardados de un usuario", description = "Devuelve los registros de filtros guardados del usuario indicado.")
+    @Operation(description = "Devuelve los registros de filtros guardados del usuario indicado.")
     @GetMapping("/usuario/{id_usuario}")
     public ResponseEntity<List<FiltroGuardadoDTO>> listarPorUsuario(@PathVariable Long id_usuario) {
         return ResponseEntity.ok(filtroService.listarPorUsuario(id_usuario));
     }
 
     @PreAuthorize("hasRole('ADMIN') or @seguridad.esUsuario(#id_usuario)")
-    @Operation(summary = "Eliminar filtro guardado", description = "Elimina el registro de filtro guardado con el id indicado.")
+    @Operation(description = "Elimina el registro de filtro guardado con el id indicado.")
     @DeleteMapping("/{id}")
     public void eliminar(@PathVariable Long id, @RequestParam Long id_usuario) {
         filtroService.eliminar(id, id_usuario);

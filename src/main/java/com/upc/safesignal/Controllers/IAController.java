@@ -17,8 +17,7 @@ public class IAController {
     @Autowired
     private ClasificacionIAService clasificacionIAService;
 
-    @Operation(summary = "Sugerir el tipo y el nivel de riesgo de un reporte con IA",
-            description = "Envía la descripción del incidente a Gemini y devuelve el tipo de incidente, el nivel de riesgo (BAJO, MEDIO o ALTO) y un motivo. "
+    @Operation(description = "Envía la descripción del incidente a Gemini y devuelve el tipo de incidente, el nivel de riesgo (BAJO, MEDIO o ALTO) y un motivo. "
                     + "Solo se envía el texto, sin datos personales. Si el servicio no está disponible responde un clasificador propio por reglas; "
                     + "el campo fuente indica cuál respondió (GEMINI o REGLAS). Requiere estar autenticado.")
     @PostMapping("/clasificar-reporte")

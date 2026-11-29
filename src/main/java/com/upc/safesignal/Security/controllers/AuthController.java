@@ -37,7 +37,7 @@ public class AuthController {
     private UsuarioRepository usuarioRepository;
 
     // HU-02: iniciar sesión (devuelve el token JWT)
-    @Operation(summary = "Iniciar sesión y obtener el token JWT", description = "Recibe correo y contraseña y devuelve el token JWT. El token se envía en el encabezado Authorization (Bearer) de las demás peticiones. Endpoint público.")
+    @Operation(description = "Recibe correo y contraseña y devuelve el token JWT. El token se envía en el encabezado Authorization (Bearer) de las demás peticiones. Endpoint público.")
     @PostMapping("/authenticate")
     public ResponseEntity<AuthResponseDTO> autenticar(@Valid @RequestBody AuthRequestDTO authRequest) {
         // lanza BadCredentialsException si el correo o la contraseña no coinciden
